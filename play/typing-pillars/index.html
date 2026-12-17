@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
   <meta name="robots" content="noindex">
   <title>Typing Pillars | Typing Park</title>
   <style>
@@ -33,10 +34,9 @@
     var error = document.getElementById('error');
 
     var config = {
-      dataUrl: 'Build/typing-pillars.data',
-      frameworkUrl: 'Build/typing-pillars.framework.js',
-      codeUrl: 'Build/typing-pillars.wasm',
-      streamingAssetsUrl: 'StreamingAssets',
+      dataUrl: 'Build/typing-pillars.data.unityweb',
+      frameworkUrl: 'Build/typing-pillars.framework.js.unityweb',
+      codeUrl: 'Build/typing-pillars.wasm.unityweb',
       companyName: 'Typing Park',
       productName: 'Typing Pillars',
       productVersion: '1.0',
