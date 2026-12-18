@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Side Slide | Typing Park</title>
@@ -33,10 +34,9 @@
     var error = document.getElementById('error');
 
     var config = {
-      dataUrl: 'Build/side-slide.data',
-      frameworkUrl: 'Build/side-slide.framework.js',
-      codeUrl: 'Build/side-slide.wasm',
-      streamingAssetsUrl: 'StreamingAssets',
+      dataUrl: 'Build/side-slide.data.unityweb',
+      frameworkUrl: 'Build/side-slide.framework.js.unityweb',
+      codeUrl: 'Build/side-slide.wasm.unityweb',
       companyName: 'Typing Park',
       productName: 'Side Slide',
       productVersion: '1.0',
