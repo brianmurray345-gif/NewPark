@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Astro Bouncer | Typing Park</title>
@@ -33,10 +34,9 @@
     var error = document.getElementById('error');
 
     var config = {
-      dataUrl: 'Build/astro-bouncer.data',
-      frameworkUrl: 'Build/astro-bouncer.framework.js',
-      codeUrl: 'Build/astro-bouncer.wasm',
-      streamingAssetsUrl: 'StreamingAssets',
+      dataUrl: 'Build/astro-bouncer.data.unityweb',
+      frameworkUrl: 'Build/astro-bouncer.framework.js.unityweb',
+      codeUrl: 'Build/astro-bouncer.wasm.unityweb',
       companyName: 'Typing Park',
       productName: 'Astro Bouncer',
       productVersion: '1.0',
