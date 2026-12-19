@@ -42,9 +42,11 @@
 /* ---------------- a finger person (body + face) ---------------- */
 .finger { position: relative; display: inline-block; transform-origin: 50% 100%; }
 .finger img { display: block; height: 100%; width: auto; }
-.finger .face { position: absolute; left: 0; top: 0; }
 .finger.idle { animation: finger-bob 3s ease-in-out infinite; }
-.finger.flip img { transform: scaleX(-1); }
+.finger.happy img { animation: animal-hop 0.45s ease-out; }
+.finger.oops img { animation: animal-wobble 0.5s ease-in-out; }
+@keyframes animal-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16%); } 100% { transform: translateY(0); } }
+@keyframes animal-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
 @keyframes finger-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2.5%) rotate(1deg); } }
 
 /* ---------------- grade page and lesson page: the blue water ---------------- */
@@ -128,11 +130,9 @@
 .hands { display: flex; justify-content: center; gap: 70px; height: 128px; margin-top: 10px; position: relative; }
 .hand { display: flex; align-items: flex-end; gap: 4px; }
 .hand .finger { height: var(--h, 150px); transition: transform 0.15s; }
-.hand .finger.thumb { margin: 0 6px; transform: rotate(var(--tilt, 0deg)); }
-.hand .finger.active { animation: finger-hop 0.7s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(74, 174, 239, 0.9)); }
-.hand .finger.cheer { animation: finger-cheer 0.35s ease-out; }
-@keyframes finger-hop { 0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--tilt, 0deg)); } }
-@keyframes finger-cheer { 0% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 40% { transform: translateY(-18px) rotate(var(--tilt, 0deg)); } 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
+.hand .finger.thumb { margin: 0 6px; }
+.hand .finger.active { animation: finger-hop 0.7s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(74, 174, 239, 0.95)); }
+@keyframes finger-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
 .say { text-align: center; color: #fff; font-size: 1.3rem; font-weight: 600; margin: 10px 0 0; min-height: 1.6em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
 
@@ -142,7 +142,7 @@
 .card h2 { margin: 0 0 8px; font-size: 2.2rem; }
 .card p { font-size: 1.25rem; line-height: 1.5; margin: 0 0 16px; }
 .card .meet { display: flex; align-items: flex-end; justify-content: center; gap: 22px; margin: 6px 0 18px; }
-.card .meet .finger { height: 170px; }
+.card .meet .finger { height: 150px; }
 .card .bigkeys { display: flex; gap: 12px; }
 .card .bigkeys .tile { width: 86px; height: 92px; font-size: 3rem; }
 .card .facts { display: flex; justify-content: center; gap: 26px; margin: 10px 0 18px; font-size: 1.2rem; }
@@ -162,5 +162,5 @@
   .hand .finger { height: calc(var(--h, 150px) * 0.75); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .finger.idle, .hand .finger.active, .hand .finger.cheer, .tile.oops { animation: none; }
+  .finger.idle, .hand .finger.active, .finger.happy img, .finger.oops img, .tile.oops { animation: none; }
 }

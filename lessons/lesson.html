@@ -92,18 +92,17 @@
 
     // ---------------- the two hands of finger people ----------------
     var ORDER = ['pinky', 'ring', 'middle', 'pointer', 'thumb'];
-    var HEIGHT = { pinky: 92, ring: 114, middle: 124, pointer: 114, thumb: 78 };
+    var HEIGHT = { pinky: 92, ring: 114, middle: 124, pointer: 114, thumb: 62 };
     var fingers = { left: {}, right: {} };
     var handsEl = document.getElementById('hands');
     ['left', 'right'].forEach(function (side) {
       var h = document.createElement('div'); h.className = 'hand ' + side;
       var order = side === 'left' ? ORDER : ORDER.slice().reverse();
       order.forEach(function (name) {
-        var f = TPFingers.make(TPFingers.WHO[name], 'calm');
+        var f = TPFingers.make(side, name);
         f.el.style.setProperty('--h', HEIGHT[name] + 'px');
-        if (name === 'thumb') { f.el.classList.add('thumb'); f.el.style.setProperty('--tilt', side === 'left' ? '28deg' : '-28deg'); }
-        if (side === 'right') f.el.classList.add('flip');
-        f.el.title = side + ' ' + name;
+        if (name === 'thumb') f.el.classList.add('thumb');
+        f.el.title = side + ' ' + name + ' (' + f.animal + ')';
         h.appendChild(f.el);
         fingers[side][name] = f;
       });
@@ -117,7 +116,7 @@
     }
 
     // ---------------- the lesson ----------------
-    var line = 0, pos = 0, typed = 0, wrong = 0, started = null, running = false, moodTimer = null;
+    var line = 0, pos = 0, typed = 0, wrong = 0, started = null, running = false;
     if (params.get('resume')) line = Math.min((TPProgress.get(lesson.id) || {}).line || 0, lesson.lines.length - 1);
     else TPProgress.clearLine(lesson.id);
     var tilesEl = document.getElementById('tiles');
@@ -153,12 +152,8 @@
       say.textContent = ch === ' ' ? 'Press the space bar with your thumb' :
         'Type ' + ch.toUpperCase() + ' with your ' + (who ? who.hand + ' ' + who.finger + ' finger' : 'finger');
     }
-    function mood(list, m, ms) {
+    function mood(list, m) {
       list.forEach(function (f) { f.setMood(m); });
-      clearTimeout(moodTimer);
-      moodTimer = setTimeout(function () {
-        ['left', 'right'].forEach(function (s) { ORDER.forEach(function (n) { fingers[s][n].setMood('calm'); }); });
-      }, ms);
     }
 
     document.addEventListener('keydown', function (e) {
@@ -173,9 +168,7 @@
       var tile = tilesEl.children[pos];
       if (k === want || (caps && k.toLowerCase() === want)) {
         typed++;
-        var helpers = fingersFor(want);
-        helpers.forEach(function (f) { f.el.classList.remove('cheer'); void f.el.offsetWidth; f.el.classList.add('cheer'); });
-        mood(helpers, 'happy', 500);
+        mood(fingersFor(want), 'happy');
         pos++;
         if (pos >= lesson.lines[line].length) {
           line++; pos = 0;
@@ -187,7 +180,7 @@
         wrong++;
         tile.classList.remove('oops'); void tile.offsetWidth; tile.classList.add('oops');
         setTimeout(function () { tile.classList.remove('oops'); }, 320);
-        mood(fingersFor(want), 'oops', 700);
+        mood(fingersFor(want), 'oops');
       }
     });
 
@@ -210,14 +203,15 @@
         '<p class="hint">or press Enter</p>',
         function (c) {
           var meet = c.querySelector('#meet');
-          var helper = TPFingers.make(TPFingers.WHO[FINGER[lesson.keys[0]].finger], 'happy');
+          var k0 = FINGER[lesson.keys[0]], k1 = FINGER[lesson.keys[lesson.keys.length - 1]];
+          var helper = TPFingers.make(k0.hand === 'right' ? 'right' : 'left', k0.finger);
           helper.el.classList.add('idle');
           meet.appendChild(helper.el);
           var big = document.createElement('div'); big.className = 'bigkeys';
           lesson.keys.forEach(function (k) { var t = document.createElement('div'); t.className = 'tile'; t.textContent = k.toUpperCase(); big.appendChild(t); });
           meet.appendChild(big);
-          var helper2 = TPFingers.make(TPFingers.WHO[FINGER[lesson.keys[lesson.keys.length - 1]].finger], 'happy');
-          helper2.el.classList.add('idle', 'flip');
+          var helper2 = TPFingers.make(k1.hand === 'left' ? 'left' : 'right', k1.finger);
+          helper2.el.classList.add('idle');
           meet.appendChild(helper2.el);
         });
       function go() { document.removeEventListener('keydown', onKey); shade.remove(); running = true; showLine(); }

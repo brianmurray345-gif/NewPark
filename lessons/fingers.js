@@ -1,44 +1,35 @@
-/* Typing Park Lessons - the finger people (from the designer's Photoshop files: a body and three faces each). */
+/* Typing Park Lessons - the animal finger helpers (from the coloured example in the Typing Park coloring sheets).
+   Each finger is its own animal, coloured like its keys: pinky = pig, ring = owl, middle = cat, pointer = panda,
+   thumb = puppy. The left and right hands have different colours, as in the coloring sheet. */
 (function () {
-  // Which finger person plays which finger (Claude's choice for the prototype):
-  // pointer = the one with the tie, middle = lipstick, ring = big grin, pinky = bow, thumb = unsure.
-  var WHO = { pointer: 1, middle: 2, ring: 4, pinky: 3, thumb: 5 };
-  // Each person's three faces, by mood.
-  var FACES = {
-    1: { calm: 3, happy: 1, oops: 2 },
-    2: { calm: 1, happy: 2, oops: 3 },
-    3: { calm: 1, happy: 2, oops: 3 },
-    4: { calm: 1, happy: 2, oops: 3 },
-    5: { calm: 1, happy: 2, oops: 3 }
-  };
   var base = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, '')) || '';
+  var ANIMAL = { pinky: 'pig', ring: 'owl', middle: 'cat', pointer: 'panda', thumb: 'puppy' };
 
-  function make(person, mood) {
+  /** One finger: side 'left' or 'right', name 'pinky' | 'ring' | 'middle' | 'pointer' | 'thumb'. */
+  function make(side, name) {
     var el = document.createElement('span');
-    el.className = 'finger';
-    var body = document.createElement('img');
-    body.src = base + 'art/finger-' + person + '-body.png';
-    body.alt = '';
-    var face = document.createElement('img');
-    face.className = 'face';
-    face.alt = '';
-    el.appendChild(body);
-    el.appendChild(face);
-    var api = {
+    el.className = 'finger animal';
+    var img = document.createElement('img');
+    img.src = base + 'art/animal-' + (side === 'right' ? 'R' : 'L') + '-' + name + '.webp';
+    img.alt = '';
+    el.appendChild(img);
+    var timer = null;
+    return {
       el: el,
-      person: person,
-      mood: null,
+      side: side,
+      name: name,
+      animal: ANIMAL[name],
+      /** 'happy' = a little hop, 'oops' = a wobble; the animals have one face, so the mood is in the movement. */
       setMood: function (m) {
-        if (api.mood === m) return;
-        api.mood = m;
-        face.src = base + 'art/finger-' + person + '-face-' + FACES[person][m] + '.png';
+        el.classList.remove('happy', 'oops');
+        if (m !== 'happy' && m !== 'oops') return;
+        void el.offsetWidth;                       // restart the animation
+        el.classList.add(m);
+        clearTimeout(timer);
+        timer = setTimeout(function () { el.classList.remove(m); }, 700);
       }
     };
-    api.setMood(mood || 'calm');
-    // preload the other faces so a change of mood is instant
-    ['calm', 'happy', 'oops'].forEach(function (m) { new Image().src = base + 'art/finger-' + person + '-face-' + FACES[person][m] + '.png'; });
-    return api;
   }
 
-  window.TPFingers = { WHO: WHO, make: make };
+  window.TPFingers = { ANIMAL: ANIMAL, make: make };
 })();

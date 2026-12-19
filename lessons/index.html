@@ -64,11 +64,12 @@
       });
       // finger people waving from the sides; they smile when a grade button is pointed at
       var people = [
-        { who: 1, left: 3, height: 92, bottom: -32 },
-        { who: 2, left: 86, height: 84, bottom: -30 },
-        { who: 3, left: 78.5, height: 66, bottom: -26 }
+        { side: 'left', name: 'middle', left: 7, height: 47, bottom: -4 },
+        { side: 'left', name: 'pinky', left: 1.5, height: 40, bottom: -5 },
+        { side: 'right', name: 'pointer', left: 82, height: 46, bottom: -4 },
+        { side: 'right', name: 'ring', left: 88.5, height: 42, bottom: -5 }
       ].map(function (p, i) {
-        var f = TPFingers.make(p.who, 'calm');
+        var f = TPFingers.make(p.side, p.name);
         f.el.classList.add('park-finger', 'idle');
         f.el.style.left = p.left + '%';
         f.el.style.height = p.height + '%';
@@ -77,9 +78,8 @@
         park.appendChild(f.el);
         return f;
       });
-      park.addEventListener('mouseover', function (e) {
-        var on = !!e.target.closest('.grade-btn:not(.soon)');
-        people.forEach(function (f) { f.setMood(on ? 'happy' : 'calm'); });
+      Array.prototype.forEach.call(park.querySelectorAll('.grade-btn:not(.soon)'), function (b) {
+        b.addEventListener('mouseenter', function () { people.forEach(function (f) { f.setMood('happy'); }); });
       });
     })();
   </script>
