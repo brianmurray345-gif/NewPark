@@ -92,7 +92,7 @@
 
     // ---------------- the two hands of finger people ----------------
     var ORDER = ['pinky', 'ring', 'middle', 'pointer', 'thumb'];
-    var HEIGHT = { pinky: 92, ring: 114, middle: 124, pointer: 114, thumb: 62 };
+    var HEIGHT = { pinky: 96, ring: 114, middle: 124, pointer: 114, thumb: 86 };
     var fingers = { left: {}, right: {} };
     var handsEl = document.getElementById('hands');
     ['left', 'right'].forEach(function (side) {
@@ -116,7 +116,7 @@
     }
 
     // ---------------- the lesson ----------------
-    var line = 0, pos = 0, typed = 0, wrong = 0, started = null, running = false;
+    var line = 0, pos = 0, typed = 0, wrong = 0, started = null, running = false, missesInARow = 0;
     if (params.get('resume')) line = Math.min((TPProgress.get(lesson.id) || {}).line || 0, lesson.lines.length - 1);
     else TPProgress.clearLine(lesson.id);
     var tilesEl = document.getElementById('tiles');
@@ -168,6 +168,7 @@
       var tile = tilesEl.children[pos];
       if (k === want || (caps && k.toLowerCase() === want)) {
         typed++;
+        missesInARow = 0;
         mood(fingersFor(want), 'happy');
         pos++;
         if (pos >= lesson.lines[line].length) {
@@ -180,7 +181,8 @@
         wrong++;
         tile.classList.remove('oops'); void tile.offsetWidth; tile.classList.add('oops');
         setTimeout(function () { tile.classList.remove('oops'); }, 320);
-        mood(fingersFor(want), 'oops');
+        missesInARow++;
+        mood(fingersFor(want), missesInARow >= 3 ? 'dizzy' : 'oops');   // three misses in a row: dizzy
       }
     });
 
@@ -206,6 +208,7 @@
           var k0 = FINGER[lesson.keys[0]], k1 = FINGER[lesson.keys[lesson.keys.length - 1]];
           var helper = TPFingers.make(k0.hand === 'right' ? 'right' : 'left', k0.finger);
           helper.el.classList.add('idle');
+          setTimeout(function () { helper.setMood('happy'); helper2.setMood('happy'); }, 400);   // a hello hop
           meet.appendChild(helper.el);
           var big = document.createElement('div'); big.className = 'bigkeys';
           lesson.keys.forEach(function (k) { var t = document.createElement('div'); t.className = 'tile'; t.textContent = k.toUpperCase(); big.appendChild(t); });
@@ -230,7 +233,7 @@
       var stars = accuracy >= 95 ? 3 : accuracy >= 85 ? 2 : 1;
       var best = TPProgress.finish(lesson.id, { stars: stars, accuracy: accuracy, wpm: wpm });
       document.getElementById('bar').style.width = '100%';
-      ['left', 'right'].forEach(function (s) { ORDER.forEach(function (n) { fingers[s][n].el.classList.remove('active'); fingers[s][n].setMood('happy'); }); });
+      ['left', 'right'].forEach(function (s) { ORDER.forEach(function (n) { fingers[s][n].el.classList.remove('active'); fingers[s][n].setMood('sparkle'); }); });
       var next = TPCourse.next(lesson.id);
       var nextReady = next && next.lines && next.lines.length;
       var msg = stars === 3 ? 'Amazing!' : stars === 2 ? 'Great job!' : 'Well done!';

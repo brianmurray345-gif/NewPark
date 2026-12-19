@@ -42,9 +42,10 @@
 /* ---------------- a finger person (body + face) ---------------- */
 .finger { position: relative; display: inline-block; transform-origin: 50% 100%; }
 .finger img { display: block; height: 100%; width: auto; }
+.finger .face { position: absolute; left: 0; top: 0; }
 .finger.idle { animation: finger-bob 3s ease-in-out infinite; }
 .finger.happy img { animation: animal-hop 0.45s ease-out; }
-.finger.oops img { animation: animal-wobble 0.5s ease-in-out; }
+.finger.oops img { animation: animal-wobble 0.5s ease-in-out; transform-origin: 50% 90%; }
 @keyframes animal-hop { 0% { transform: translateY(0); } 40% { transform: translateY(-16%); } 100% { transform: translateY(0); } }
 @keyframes animal-wobble { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
 @keyframes finger-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2.5%) rotate(1deg); } }
@@ -129,7 +130,7 @@
 /* the hands of finger people under the keyboard */
 .hands { display: flex; justify-content: center; gap: 70px; height: 128px; margin-top: 10px; position: relative; }
 .hand { display: flex; align-items: flex-end; gap: 4px; }
-.hand .finger { height: var(--h, 150px); transition: transform 0.15s; }
+.hand .finger { height: var(--h, 150px); transition: transform 0.15s; margin: 0 calc(var(--h, 150px) * -0.1); }
 .hand .finger.thumb { margin: 0 6px; }
 .hand .finger.active { animation: finger-hop 0.7s ease-in-out infinite; filter: drop-shadow(0 0 8px rgba(74, 174, 239, 0.95)); }
 @keyframes finger-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
