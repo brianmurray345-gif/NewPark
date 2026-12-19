@@ -337,6 +337,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .teach-card h3 { font-family: var(--font-fun); font-weight: 400; color: var(--navy); font-size: 1.8rem; margin: 0 0 10px; line-height: 1.1; }
 .teach-card p { margin: 0 0 18px; flex: 1; }
 .teach-card .btn-small { align-self: flex-start; text-decoration: none; }
+.card-links { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 900px) { .teach-cards { grid-template-columns: 1fr; } }
 .grade-table-wrap { overflow-x: auto; max-width: 980px; margin: 0 auto; }
 .grade-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
