@@ -99,7 +99,7 @@
 .stage { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 18px 22px 0; overflow: hidden; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12); position: relative; }
 
 /* the line to type: a row of key tiles */
-.tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; min-height: 66px; margin-bottom: 14px; }
+.tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; min-height: 66px; margin: 18px 0 2px; }
 .tile {
   width: 52px; height: 58px; border-radius: 12px; background: var(--key-face); box-shadow: 0 6px 0 var(--key-edge), 0 0 0 2px #e9edf2 inset;
   display: grid; place-items: center; font-size: 2rem; font-weight: 600; color: #444; transition: background 0.12s, color 0.12s;
