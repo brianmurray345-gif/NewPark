@@ -330,3 +330,23 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
   html { scroll-behavior: auto; }
   .btn, .game-card, .print-card { transition: none; }
 }
+
+/* ---------- For Teachers page ---------- */
+.teach-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.teach-card { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+.teach-card h3 { font-family: var(--font-fun); font-weight: 400; color: var(--navy); font-size: 1.8rem; margin: 0 0 10px; line-height: 1.1; }
+.teach-card p { margin: 0 0 18px; flex: 1; }
+.teach-card .btn-small { align-self: flex-start; text-decoration: none; }
+@media (max-width: 900px) { .teach-cards { grid-template-columns: 1fr; } }
+.grade-table-wrap { overflow-x: auto; max-width: 980px; margin: 0 auto; }
+.grade-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.grade-table th, .grade-table td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.grade-table th { background: var(--navy); color: #fff; font-weight: 600; }
+.grade-table tr:last-child td { border-bottom: 0; }
+.grade-table td:first-child a { color: var(--navy); font-weight: 700; white-space: nowrap; }
+.teach-howto { margin-top: 0; }
+.teach-howto ul { margin: 0; padding-left: 1.3em; }
+.teach-howto li { margin-bottom: 8px; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 4px; }
+.share-row .btn-small { text-decoration: none; }
+.copied { color: var(--green); font-weight: 600; }
