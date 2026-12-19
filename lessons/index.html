@@ -37,31 +37,33 @@
   </main>
 
   <script src="lessons-data.js"></script>
+  <script src="course.js"></script>
   <script src="fingers.js"></script>
   <script>
     (function () {
       var park = document.getElementById('park');
-      // grade buttons, where the designer put them (in the 1920 x 1080 picture)
-      var spots = { k: [462, 582], g1: [738, 582], g2: [1012, 582], g3: [1284, 582], g4: [566, 806], g5: [862, 806], g6: [1142, 806] };
-      TPCourse.grades.forEach(function (g) {
-        var a = document.createElement(g.ready ? 'a' : 'span');
-        a.className = 'grade-btn' + (g.ready ? '' : ' soon');
-        a.style.left = (spots[g.id][0] / 19.2) + '%';
-        a.style.top = (spots[g.id][1] / 10.8) + '%';
-        if (g.ready) { a.href = 'grade.html?g=' + g.id; a.setAttribute('aria-label', g.name + ': ' + g.topic); }
-        else { a.setAttribute('aria-label', g.name + ': coming soon'); }
+      // grade buttons G1-G5 and the All lessons button, in two rows of three (positions in the 1920 x 1080 picture)
+      var spots = [[579, 582], [853, 582], [1127, 582], [579, 806], [853, 806], [1127, 806]];
+      TPCourse.grades.forEach(function (g, i) {
+        var a = document.createElement('a');
+        a.className = 'grade-btn';
+        a.style.left = (spots[i][0] / 19.2) + '%';
+        a.style.top = (spots[i][1] / 10.8) + '%';
+        a.href = 'grade.html?g=' + g.id;
+        a.setAttribute('aria-label', g.name + ' typing lessons');
         var img = document.createElement('img');
         img.src = 'art/grade-' + g.id + '.png';
         img.alt = '';
         a.appendChild(img);
-        if (!g.ready) {
-          var tag = document.createElement('span');
-          tag.className = 'soon-tag';
-          tag.textContent = 'Coming soon';
-          a.appendChild(tag);
-        }
         park.appendChild(a);
       });
+      var all = document.createElement('a');
+      all.className = 'all-btn';
+      all.href = 'all.html';
+      all.innerHTML = 'All<br>lessons';
+      all.style.left = (spots[5][0] / 19.2) + '%';
+      all.style.top = (spots[5][1] / 10.8 + 0.6) + '%';
+      park.appendChild(all);
       // finger people waving from the sides; they smile when a grade button is pointed at
       var people = [
         { side: 'left', name: 'middle', left: 8, height: 47, bottom: -4 },
@@ -78,7 +80,7 @@
         park.appendChild(f.el);
         return f;
       });
-      Array.prototype.forEach.call(park.querySelectorAll('.grade-btn:not(.soon)'), function (b) {
+      Array.prototype.forEach.call(park.querySelectorAll('.grade-btn, .all-btn'), function (b) {
         b.addEventListener('mouseenter', function () { people.forEach(function (f) { f.setMood('happy'); }); });
       });
     })();

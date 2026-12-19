@@ -165,3 +165,54 @@
 @media (prefers-reduced-motion: reduce) {
   .finger.idle, .hand .finger.active, .finger.happy img, .finger.oops img, .tile.oops { animation: none; }
 }
+
+/* ---------------- the full course (added with the 231 lessons) ---------------- */
+.tiles .word { display: flex; gap: 7px; }
+.tiles.compact { gap: 5px; }
+.tiles.compact .word { gap: 5px; }
+.tiles.compact .tile { width: 38px; height: 46px; font-size: 1.55rem; border-radius: 10px; }
+.tiles.compact .tile.space { width: 18px; }
+.tiles.compact .tile.space::after { width: 14px; margin-top: 20px; }
+.tile.special { width: 70px; font-size: 1.7rem; color: #6b7a90; }
+.tiles.compact .tile.special { width: 54px; font-size: 1.3rem; }
+.clock { font-weight: 700; font-size: 1.3rem; min-width: 2.5em; text-align: right; }
+.card .unit-name { margin: 0 0 4px; font-size: 1rem; color: #8a96a8; font-weight: 600; }
+.card .goal { font-weight: 700; color: var(--lesson-orange-dark); font-size: 1.15rem; margin: 0 0 14px; }
+.card .goal.ok { color: var(--lesson-green-dark); }
+.card .target { font-size: 1rem; color: #8a96a8; margin: -6px 0 16px; }
+.name-box { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 0 0 16px; }
+.name-box label { display: grid; gap: 4px; font-weight: 600; text-align: left; }
+.name-box input { font: inherit; font-size: 1.3rem; padding: 8px 12px; border-radius: 12px; border: 3px solid #dfe4ea; width: 210px; }
+.name-box input:focus { outline: none; border-color: var(--lesson-blue); }
+
+/* grade page: lessons grouped by unit */
+.unit-title { margin: 22px 0 10px; font-size: 1.4rem; }
+.unit-title:first-of-type { margin-top: 6px; }
+.lesson-list.compact { gap: 8px; }
+.lesson-list.compact .lesson-bar { padding: 8px 14px; font-size: 1.1rem; border-width: 2px; border-radius: 14px; }
+.lesson-list.compact .num { width: 2em; height: 2em; font-size: 0.95rem; }
+.lesson-list.compact .star { width: 1.3em; height: 1.3em; }
+.lesson-list.compact .pill { padding: 6px 14px; font-size: 0.95rem; }
+.grade-jump { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+
+/* all lessons page */
+.all-grade { margin: 0 0 26px; }
+.all-grade h2 { margin: 0 0 6px; font-size: 1.8rem; }
+.all-grade .target { margin: 0 0 10px; color: #5b6b85; }
+.all-unit h3 { margin: 14px 0 8px; font-size: 1.2rem; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.chip { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; background: #f1f3f6; border: 2px solid #e3e7ec;
+        text-decoration: none; color: var(--lesson-ink); font-weight: 600; }
+.chip:hover { border-color: var(--lesson-blue); }
+.chip.done { background: #eaf6dc; border-color: var(--lesson-green); }
+.chip .n { font-size: 0.9rem; color: #8a96a8; min-width: 1.8em; }
+.chip .t { flex: 1; }
+.chip .stars .star { width: 1.1em; height: 1.1em; }
+
+/* lessons home: the All lessons button among the grade buttons */
+.all-btn {
+  position: absolute; width: 11.15%; aspect-ratio: 214 / 199; display: grid; place-items: center; text-align: center;
+  background: #fff; border-radius: 12%; border: 0.35vw solid #ff9f1a; box-shadow: 0 0.5vw 0 #f57c00; color: var(--lesson-ink);
+  font-weight: 700; font-size: clamp(12px, 1.7vw, 26px); line-height: 1.1; text-decoration: none; transition: transform 0.15s;
+}
+.all-btn:hover, .all-btn:focus-visible { transform: translateY(-4%) rotate(2deg); }

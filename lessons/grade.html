@@ -38,29 +38,32 @@
   </main>
 
   <script src="lessons-data.js"></script>
+  <script src="course.js"></script>
   <script src="progress.js"></script>
   <script>
     (function () {
-      var gid = new URLSearchParams(location.search).get('g') || 'k';
-      var grade = TPCourse.grade(gid) || TPCourse.grade('k');
+      var gid = new URLSearchParams(location.search).get('g') || 'g1';
+      var grade = TPCourse.grade(gid) || TPCourse.grades[0];
       document.getElementById('title').textContent = grade.name;
-      document.getElementById('topic').textContent = grade.topic;
+      document.getElementById('topic').textContent = 'Target: ' + grade.target + ' \u00b7 ' + grade.minutes + ' a day';
       document.title = grade.name + ' Typing Lessons | Typing Park';
       var list = document.getElementById('list');
-
-      TPCourse.lessonsOf(grade.id).forEach(function (l, i) {
-        var saved = TPProgress.get(l.id) || {};
-        var ready = !!(l.lines && l.lines.length);
-        var started = ready && saved.line > 0;
-        var li = document.createElement('li');
-        li.className = 'lesson-bar' + (saved.done ? ' done' : started ? ' progress' : '');
-
-        var num = document.createElement('span'); num.className = 'num'; num.textContent = i + 1; li.appendChild(num);
-        var name = document.createElement('span'); name.className = 'name'; name.textContent = l.title; li.appendChild(name);
-
-        if (!ready) {
-          var soon = document.createElement('span'); soon.className = 'soon'; soon.textContent = 'Coming soon'; li.appendChild(soon);
-        } else {
+      var jump = document.createElement('div'); jump.className = 'grade-jump';
+      TPCourse.grades.forEach(function (g) {
+        var a = document.createElement('a'); a.className = 'pill' + (g.id === grade.id ? ' blue' : ''); a.textContent = g.short; a.href = 'grade.html?g=' + g.id; jump.appendChild(a);
+      });
+      var allA = document.createElement('a'); allA.className = 'pill orange'; allA.textContent = 'All lessons'; allA.href = 'all.html'; jump.appendChild(allA);
+      list.parentNode.insertBefore(jump, list);
+      TPCourse.unitsOf(grade.id).forEach(function (u) {
+        var h = document.createElement('h2'); h.className = 'unit-title'; h.textContent = u.title; list.parentNode.insertBefore(h, list);
+        var ol = document.createElement('ol'); ol.className = 'lesson-list compact'; list.parentNode.insertBefore(ol, list);
+        TPCourse.lessonsOf(u.id).forEach(function (l) {
+          var saved = TPProgress.get(l.id) || {};
+          var started = saved.line > 0 && !l.name;
+          var li = document.createElement('li');
+          li.className = 'lesson-bar' + (saved.done ? ' done' : started ? ' progress' : '');
+          var num = document.createElement('span'); num.className = 'num'; num.textContent = l.num; li.appendChild(num);
+          var name = document.createElement('span'); name.className = 'name'; name.textContent = l.title; li.appendChild(name);
           var stars = document.createElement('span'); stars.className = 'stars';
           for (var s = 1; s <= 3; s++) { var st = document.createElement('span'); st.className = 'star' + (s <= (saved.stars || 0) ? ' on' : ''); stars.appendChild(st); }
           stars.setAttribute('aria-label', (saved.stars || 0) + ' of 3 stars');
@@ -72,9 +75,10 @@
           else if (saved.done) { link('Play again', 'blue', url); }
           else { link('Start', 'blue', url); }
           li.appendChild(actions);
-        }
-        list.appendChild(li);
+          ol.appendChild(li);
+        });
       });
+      list.remove();
     })();
   </script>
 </body>

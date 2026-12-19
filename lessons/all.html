@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Typing Lessons | Typing Park</title>
+  <meta name="description" content="All of Typing Park&rsquo;s free typing lessons for elementary students: home row, top and bottom rows, capitals, numbers and symbols.">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="lessons.css">
+</head>
+<body class="lessons-body">
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="../index.html" aria-label="Typing Park home"><img src="../assets/images/logo.png" alt="Typing Park" width="1600" height="467"></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html#games">Games</a></li>
+          <li><a href="index.html" aria-current="page">Lessons</a></li>
+          <li><a href="../downloads.html">Printables</a></li>
+          <li><a href="../index.html#mission">Our Mission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="water">
+    <div style="max-width:1000px;margin:0 auto"><a class="back" href="index.html">&larr; All grades</a></div>
+    <div class="panel" style="max-width:1000px">
+      <h1>All lessons</h1>
+      <p class="sub">Pick any lesson you like. Your stars are saved on this computer.</p>
+      <div id="all"></div>
+    </div>
+  </main>
+
+  <script src="lessons-data.js"></script>
+  <script src="course.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    (function () {
+      var root = document.getElementById('all');
+      TPCourse.grades.forEach(function (g) {
+        var sec = document.createElement('section'); sec.className = 'all-grade';
+        var h = document.createElement('h2'); h.textContent = g.name; sec.appendChild(h);
+        var t = document.createElement('p'); t.className = 'target'; t.textContent = 'Target: ' + g.target; sec.appendChild(t);
+        TPCourse.unitsOf(g.id).forEach(function (u) {
+          var us = document.createElement('div'); us.className = 'all-unit';
+          var h3 = document.createElement('h3'); h3.textContent = u.title; us.appendChild(h3);
+          var chips = document.createElement('div'); chips.className = 'chips';
+          TPCourse.lessonsOf(u.id).forEach(function (l) {
+            var saved = TPProgress.get(l.id) || {};
+            var a = document.createElement('a'); a.className = 'chip' + (saved.done ? ' done' : ''); a.href = 'lesson.html?id=' + l.id;
+            var n = document.createElement('span'); n.className = 'n'; n.textContent = l.num; a.appendChild(n);
+            var tt = document.createElement('span'); tt.className = 't'; tt.textContent = l.title; a.appendChild(tt);
+            if (saved.stars) {
+              var st = document.createElement('span'); st.className = 'stars';
+              for (var s = 1; s <= 3; s++) { var x = document.createElement('span'); x.className = 'star' + (s <= saved.stars ? ' on' : ''); st.appendChild(x); }
+              a.appendChild(st);
+            }
+            chips.appendChild(a);
+          });
+          us.appendChild(chips); sec.appendChild(us);
+        });
+        root.appendChild(sec);
+      });
+    })();
+  </script>
+</body>
+</html>
