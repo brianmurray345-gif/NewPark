@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Lessons | Free Typing Lessons for Students | Typing Park</title>
+  <meta name="description" content="Free typing lessons for elementary students from Typing Park. Learn the home row and every key step by step, with friendly finger helpers.">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="lessons.css">
+</head>
+<body class="lessons-body">
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="../index.html" aria-label="Typing Park home"><img src="../assets/images/logo.png" alt="Typing Park" width="1600" height="467"></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html#games">Games</a></li>
+          <li><a href="index.html" aria-current="page">Lessons</a></li>
+          <li><a href="../downloads.html">Printables</a></li>
+          <li><a href="../index.html#mission">Our Mission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden" style="position:absolute;left:-9999px">Typing Park lessons</h1>
+    <div class="park" id="park">
+      <img class="park-logo" src="../assets/images/logo.png" alt="Typing Park" width="1600" height="467">
+      <p class="park-title">Typing lessons &mdash; pick your grade!</p>
+    </div>
+  </main>
+
+  <script src="lessons-data.js"></script>
+  <script src="fingers.js"></script>
+  <script>
+    (function () {
+      var park = document.getElementById('park');
+      // grade buttons, where the designer put them (in the 1920 x 1080 picture)
+      var spots = { k: [462, 582], g1: [738, 582], g2: [1012, 582], g3: [1284, 582], g4: [566, 806], g5: [862, 806], g6: [1142, 806] };
+      TPCourse.grades.forEach(function (g) {
+        var a = document.createElement(g.ready ? 'a' : 'span');
+        a.className = 'grade-btn' + (g.ready ? '' : ' soon');
+        a.style.left = (spots[g.id][0] / 19.2) + '%';
+        a.style.top = (spots[g.id][1] / 10.8) + '%';
+        if (g.ready) { a.href = 'grade.html?g=' + g.id; a.setAttribute('aria-label', g.name + ': ' + g.topic); }
+        else { a.setAttribute('aria-label', g.name + ': coming soon'); }
+        var img = document.createElement('img');
+        img.src = 'art/grade-' + g.id + '.png';
+        img.alt = '';
+        a.appendChild(img);
+        if (!g.ready) {
+          var tag = document.createElement('span');
+          tag.className = 'soon-tag';
+          tag.textContent = 'Coming soon';
+          a.appendChild(tag);
+        }
+        park.appendChild(a);
+      });
+      // finger people waving from the sides; they smile when a grade button is pointed at
+      var people = [
+        { who: 1, left: 3, height: 92, bottom: -32 },
+        { who: 2, left: 86, height: 84, bottom: -30 },
+        { who: 3, left: 78.5, height: 66, bottom: -26 }
+      ].map(function (p, i) {
+        var f = TPFingers.make(p.who, 'calm');
+        f.el.classList.add('park-finger', 'idle');
+        f.el.style.left = p.left + '%';
+        f.el.style.height = p.height + '%';
+        f.el.style.bottom = p.bottom + '%';
+        f.el.style.animationDelay = (-i * 0.9) + 's';
+        park.appendChild(f.el);
+        return f;
+      });
+      park.addEventListener('mouseover', function (e) {
+        var on = !!e.target.closest('.grade-btn:not(.soon)');
+        people.forEach(function (f) { f.setMood(on ? 'happy' : 'calm'); });
+      });
+    })();
+  </script>
+</body>
+</html>

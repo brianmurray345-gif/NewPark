@@ -1,0 +1,166 @@
+/* Typing Park Lessons - look and layout (art: the designer's Typing Land kit, renamed Typing Park). */
+:root {
+  --lesson-blue: #4aaeef;
+  --lesson-blue-dark: #2389d6;
+  --lesson-green: #8dc63f;
+  --lesson-green-dark: #5fa324;
+  --lesson-orange: #ffab00;
+  --lesson-orange-dark: #f57c00;
+  --lesson-ink: #2b3a55;
+  --lesson-red: #ff5a5f;
+  --key-face: #ffffff;
+  --key-edge: #d9dde3;
+}
+
+.lessons-body { margin: 0; font-family: "Fredoka", "Poppins", system-ui, sans-serif; color: var(--lesson-ink); background: #8fd8f5; }
+.lessons-body .nav { position: relative; z-index: 5; }
+
+/* ---------------- home: the park stage ---------------- */
+.park {
+  position: relative;
+  width: min(100vw, calc((100vh - 74px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  background: url("art/park.jpg") center / cover no-repeat;
+  overflow: hidden;
+}
+.park-logo { position: absolute; left: 26.5%; top: 12%; width: 47%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12)); }
+.park-title { position: absolute; left: 0; right: 0; top: 41%; margin: 0; text-align: center; font-size: clamp(14px, 2vw, 30px); font-weight: 600; color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+.grade-btn { position: absolute; width: 11.15%; display: block; transition: transform 0.15s; }
+.grade-btn img { width: 100%; display: block; }
+.grade-btn:hover, .grade-btn:focus-visible { transform: translateY(-4%) rotate(-2deg); }
+.grade-btn.soon { cursor: default; }
+.grade-btn.soon img { filter: saturate(0.35) brightness(1.08); opacity: 0.8; }
+.grade-btn.soon:hover { transform: none; }
+.grade-btn .soon-tag {
+  position: absolute; left: 50%; bottom: -6%; transform: translateX(-50%);
+  background: #fff; color: var(--lesson-ink); border-radius: 999px; padding: 0.15em 0.7em;
+  font-size: clamp(9px, 0.9vw, 14px); font-weight: 600; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+.finger.park-finger { position: absolute; }
+
+/* ---------------- a finger person (body + face) ---------------- */
+.finger { position: relative; display: inline-block; transform-origin: 50% 100%; }
+.finger img { display: block; height: 100%; width: auto; }
+.finger .face { position: absolute; left: 0; top: 0; }
+.finger.idle { animation: finger-bob 3s ease-in-out infinite; }
+.finger.flip img { transform: scaleX(-1); }
+@keyframes finger-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2.5%) rotate(1deg); } }
+
+/* ---------------- grade page and lesson page: the blue water ---------------- */
+.water { min-height: calc(100vh - 74px); background: url("art/water.svg") center / cover no-repeat, #45a6ea; padding: 16px 16px 24px; box-sizing: border-box; }
+.panel { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 26px 30px 30px; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12); }
+.panel h1 { margin: 0 0 4px; font-size: 2.2rem; font-weight: 700; }
+.panel .sub { margin: 0 0 18px; font-size: 1.15rem; color: #5b6b85; }
+.back { display: inline-block; margin-bottom: 14px; color: #fff; font-weight: 600; text-decoration: none; font-size: 1.1rem; }
+.back:hover { text-decoration: underline; }
+
+/* lesson bars (kit: done green, in progress orange, locked white) */
+.lesson-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.lesson-bar {
+  display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 18px;
+  background: #f1f3f6; border: 3px solid #e3e7ec; font-size: 1.25rem; font-weight: 600;
+}
+.lesson-bar.done { background: var(--lesson-green); border-color: var(--lesson-green-dark); color: #fff; }
+.lesson-bar.progress { background: var(--lesson-orange); border-color: var(--lesson-orange-dark); color: #fff; }
+.lesson-bar .num { width: 2.2em; height: 2.2em; border-radius: 50%; background: rgba(255, 255, 255, 0.85); color: var(--lesson-ink); display: grid; place-items: center; flex: none; }
+.lesson-bar .name { flex: 1; }
+.lesson-bar .soon { font-size: 0.95rem; font-weight: 500; color: #8a96a8; }
+.lesson-bar .actions { display: flex; gap: 8px; }
+.pill {
+  border: 0; border-radius: 999px; padding: 8px 18px; font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  background: #fff; color: var(--lesson-ink); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18); text-decoration: none;
+}
+.pill:hover { transform: translateY(-1px); }
+.pill:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); }
+.pill.blue { background: var(--lesson-blue); color: #fff; box-shadow: 0 4px 0 var(--lesson-blue-dark); }
+.pill.orange { background: var(--lesson-orange); color: #fff; box-shadow: 0 4px 0 var(--lesson-orange-dark); }
+.pill.green { background: var(--lesson-green); color: #fff; box-shadow: 0 4px 0 var(--lesson-green-dark); }
+.pill:disabled { opacity: 0.45; cursor: default; transform: none; }
+
+/* stars (the kit's three stars, one at a time) */
+.stars { display: inline-flex; gap: 2px; }
+.star { width: 1.6em; height: 1.6em; background: url("art/stars.svg") 0 0 / 300% 100% no-repeat; filter: grayscale(1) opacity(0.3); }
+.star:nth-child(2) { background-position: 50% 0; }
+.star:nth-child(3) { background-position: 100% 0; }
+.star.on { filter: none; }
+.stars.big .star { width: 4.4em; height: 4.4em; }
+
+/* ---------------- the lesson ---------------- */
+.lesson-top { max-width: 1000px; margin: 0 auto 10px; display: flex; align-items: center; gap: 16px; color: #fff; }
+.lesson-top .back { margin: 0; }
+.lesson-top h1 { margin: 0; font-size: 1.6rem; flex: 1; text-align: center; }
+.bar { width: 200px; height: 16px; border-radius: 999px; background: #fff; overflow: hidden; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08); }
+.bar span { display: block; height: 100%; width: 0; background: #ffd77a; border-radius: 999px; transition: width 0.3s; }
+
+.stage { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 28px; padding: 18px 22px 0; overflow: hidden; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.12); position: relative; }
+
+/* the line to type: a row of key tiles */
+.tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; min-height: 66px; margin-bottom: 14px; }
+.tile {
+  width: 52px; height: 58px; border-radius: 12px; background: var(--key-face); box-shadow: 0 6px 0 var(--key-edge), 0 0 0 2px #e9edf2 inset;
+  display: grid; place-items: center; font-size: 2rem; font-weight: 600; color: #444; transition: background 0.12s, color 0.12s;
+}
+.tile.space { width: 30px; background: transparent; box-shadow: none; }
+.tile.space::after { content: ""; width: 22px; height: 6px; border-radius: 3px; background: #dfe4ea; margin-top: 26px; }
+.tile.now { background: var(--lesson-blue); color: #fff; box-shadow: 0 6px 0 var(--lesson-blue-dark); transform: translateY(-4px); }
+.tile.space.now { background: transparent; box-shadow: none; }
+.tile.space.now::after { background: var(--lesson-blue); height: 10px; width: 28px; }
+.tile.done { color: #b8c2cf; }
+.tile.space.done::after { background: #eef1f4; }
+.tile.oops { animation: tile-wobble 0.3s; background: var(--lesson-red); color: #fff; box-shadow: 0 6px 0 #d63a40; }
+@keyframes tile-wobble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* the keyboard (kit style: white keys, the next key blue) */
+.keyboard { background: #eef1f5; border-radius: 22px; padding: 12px; margin: 0 auto; width: fit-content; box-shadow: 0 0 0 3px #dfe4ea inset; }
+.krow { display: flex; gap: 6px; margin-bottom: 7px; }
+.krow:last-child { margin-bottom: 0; justify-content: center; }
+.key {
+  --u: 48px; width: var(--u); height: 40px; border-radius: 9px; background: var(--key-face); box-shadow: 0 4px 0 var(--key-edge);
+  display: grid; place-items: center; font-size: 1.15rem; font-weight: 600; color: #50607a; position: relative; flex: none;
+}
+.key.small { font-size: 0.8rem; color: #8a96a8; font-weight: 500; }
+.key.now { background: var(--lesson-blue); color: #fff; box-shadow: 0 4px 0 var(--lesson-blue-dark); }
+.key.lesson-key:not(.now) { background: #e6f3fd; }
+.key.bump::after { content: ""; position: absolute; bottom: 8px; width: 12px; height: 3px; border-radius: 2px; background: currentColor; opacity: 0.6; }
+
+/* the hands of finger people under the keyboard */
+.hands { display: flex; justify-content: center; gap: 70px; height: 128px; margin-top: 10px; position: relative; }
+.hand { display: flex; align-items: flex-end; gap: 4px; }
+.hand .finger { height: var(--h, 150px); transition: transform 0.15s; }
+.hand .finger.thumb { margin: 0 6px; transform: rotate(var(--tilt, 0deg)); }
+.hand .finger.active { animation: finger-hop 0.7s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(74, 174, 239, 0.9)); }
+.hand .finger.cheer { animation: finger-cheer 0.35s ease-out; }
+@keyframes finger-hop { 0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--tilt, 0deg)); } }
+@keyframes finger-cheer { 0% { transform: translateY(0) rotate(var(--tilt, 0deg)); } 40% { transform: translateY(-18px) rotate(var(--tilt, 0deg)); } 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
+
+.say { text-align: center; color: #fff; font-size: 1.3rem; font-weight: 600; margin: 10px 0 0; min-height: 1.6em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.15); }
+
+/* intro and results cards on top of the stage */
+.card-shade { position: fixed; inset: 0; background: rgba(20, 60, 110, 0.45); display: grid; place-items: center; z-index: 20; padding: 16px; }
+.card { background: #fff; border-radius: 28px; padding: 28px 34px 30px; max-width: 620px; width: 100%; text-align: center; box-shadow: 0 12px 0 rgba(0, 0, 0, 0.15); }
+.card h2 { margin: 0 0 8px; font-size: 2.2rem; }
+.card p { font-size: 1.25rem; line-height: 1.5; margin: 0 0 16px; }
+.card .meet { display: flex; align-items: flex-end; justify-content: center; gap: 22px; margin: 6px 0 18px; }
+.card .meet .finger { height: 170px; }
+.card .bigkeys { display: flex; gap: 12px; }
+.card .bigkeys .tile { width: 86px; height: 92px; font-size: 3rem; }
+.card .facts { display: flex; justify-content: center; gap: 26px; margin: 10px 0 18px; font-size: 1.2rem; }
+.card .facts b { display: block; font-size: 2rem; }
+.card .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.card .buttons .pill { font-size: 1.25rem; padding: 12px 26px; }
+.card .hint { font-size: 0.95rem; color: #8a96a8; margin: 14px 0 0; }
+.card .game-link { display: inline-block; margin-top: 14px; color: var(--lesson-blue-dark); font-weight: 600; }
+
+.caps-warning { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); background: var(--lesson-orange); color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 600; display: none; }
+.caps-warning.show { display: block; }
+
+@media (max-width: 900px) {
+  .key { --u: 38px; height: 38px; font-size: 0.95rem; }
+  .tile { width: 48px; height: 56px; font-size: 1.8rem; }
+  .hands { gap: 24px; height: 130px; }
+  .hand .finger { height: calc(var(--h, 150px) * 0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finger.idle, .hand .finger.active, .hand .finger.cheer, .tile.oops { animation: none; }
+}

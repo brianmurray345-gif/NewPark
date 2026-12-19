@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typing Lessons | Typing Park</title>
+  <meta name="description" content="Free typing lessons for elementary students from Typing Park.">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="lessons.css">
+</head>
+<body class="lessons-body">
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-logo" href="../index.html" aria-label="Typing Park home"><img src="../assets/images/logo.png" alt="Typing Park" width="1600" height="467"></a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="../index.html#games">Games</a></li>
+          <li><a href="index.html" aria-current="page">Lessons</a></li>
+          <li><a href="../downloads.html">Printables</a></li>
+          <li><a href="../index.html#mission">Our Mission</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="water">
+    <div style="max-width:860px;margin:0 auto"><a class="back" href="index.html">&larr; All grades</a></div>
+    <div class="panel">
+      <h1 id="title"></h1>
+      <p class="sub" id="topic"></p>
+      <ol class="lesson-list" id="list"></ol>
+    </div>
+  </main>
+
+  <script src="lessons-data.js"></script>
+  <script src="progress.js"></script>
+  <script>
+    (function () {
+      var gid = new URLSearchParams(location.search).get('g') || 'k';
+      var grade = TPCourse.grade(gid) || TPCourse.grade('k');
+      document.getElementById('title').textContent = grade.name;
+      document.getElementById('topic').textContent = grade.topic;
+      document.title = grade.name + ' Typing Lessons | Typing Park';
+      var list = document.getElementById('list');
+
+      TPCourse.lessonsOf(grade.id).forEach(function (l, i) {
+        var saved = TPProgress.get(l.id) || {};
+        var ready = !!(l.lines && l.lines.length);
+        var started = ready && saved.line > 0;
+        var li = document.createElement('li');
+        li.className = 'lesson-bar' + (saved.done ? ' done' : started ? ' progress' : '');
+
+        var num = document.createElement('span'); num.className = 'num'; num.textContent = i + 1; li.appendChild(num);
+        var name = document.createElement('span'); name.className = 'name'; name.textContent = l.title; li.appendChild(name);
+
+        if (!ready) {
+          var soon = document.createElement('span'); soon.className = 'soon'; soon.textContent = 'Coming soon'; li.appendChild(soon);
+        } else {
+          var stars = document.createElement('span'); stars.className = 'stars';
+          for (var s = 1; s <= 3; s++) { var st = document.createElement('span'); st.className = 'star' + (s <= (saved.stars || 0) ? ' on' : ''); stars.appendChild(st); }
+          stars.setAttribute('aria-label', (saved.stars || 0) + ' of 3 stars');
+          li.appendChild(stars);
+          var actions = document.createElement('span'); actions.className = 'actions';
+          function link(text, cls, href) { var a = document.createElement('a'); a.className = 'pill ' + cls; a.textContent = text; a.href = href; actions.appendChild(a); }
+          var url = 'lesson.html?id=' + l.id;
+          if (started) { link('Resume', 'orange', url + '&resume=1'); link('Restart', '', url); }
+          else if (saved.done) { link('Play again', 'blue', url); }
+          else { link('Start', 'blue', url); }
+          li.appendChild(actions);
+        }
+        list.appendChild(li);
+      });
+    })();
+  </script>
+</body>
+</html>
