@@ -45,7 +45,7 @@
       var root = document.getElementById('all');
       TPCourse.grades.forEach(function (g) {
         var sec = document.createElement('section'); sec.className = 'all-grade';
-        var h = document.createElement('h2'); h.textContent = g.name; sec.appendChild(h);
+        var h = document.createElement('h2'); h.textContent = g.name.replace(/^Grade/, 'Level'); sec.appendChild(h);
         var t = document.createElement('p'); t.className = 'target'; t.textContent = 'Target: ' + g.target; sec.appendChild(t);
         TPCourse.unitsOf(g.id).forEach(function (u) {
           var us = document.createElement('div'); us.className = 'all-unit';
