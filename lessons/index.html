@@ -38,12 +38,12 @@
 
   <script src="lessons-data.js"></script>
   <script src="course.js"></script>
-  <script src="fingers.js"></script>
   <script>
     (function () {
       var park = document.getElementById('park');
-      // grade buttons G1-G5 and the All lessons button, in two rows of three (positions in the 1920 x 1080 picture)
-      var spots = [[579, 582], [853, 582], [1127, 582], [579, 806], [853, 806], [1127, 806]];
+      // grade buttons G1-G5 and the All lessons button on the designer's button spots (in the 1920 x 1080 picture):
+      // G1-G4 along the top, G5 and All lessons on the outer spots below (the middle one is plain grass)
+      var spots = [[462, 582], [738, 582], [1012, 582], [1284, 582], [566, 806], [1142, 806]];
       TPCourse.grades.forEach(function (g, i) {
         var a = document.createElement('a');
         a.className = 'grade-btn';
@@ -64,25 +64,6 @@
       all.style.left = (spots[5][0] / 19.2) + '%';
       all.style.top = (spots[5][1] / 10.8 + 0.6) + '%';
       park.appendChild(all);
-      // finger people waving from the sides; they smile when a grade button is pointed at
-      var people = [
-        { side: 'left', name: 'middle', left: 8, height: 47, bottom: -4 },
-        { side: 'left', name: 'pinky', left: 1, height: 41, bottom: -5 },
-        { side: 'right', name: 'pointer', left: 80, height: 46, bottom: -4 },
-        { side: 'right', name: 'ring', left: 87.5, height: 43, bottom: -5 }
-      ].map(function (p, i) {
-        var f = TPFingers.make(p.side, p.name);
-        f.el.classList.add('park-finger', 'idle');
-        f.el.style.left = p.left + '%';
-        f.el.style.height = p.height + '%';
-        f.el.style.bottom = p.bottom + '%';
-        f.el.style.animationDelay = (-i * 0.9) + 's';
-        park.appendChild(f.el);
-        return f;
-      });
-      Array.prototype.forEach.call(park.querySelectorAll('.grade-btn, .all-btn'), function (b) {
-        b.addEventListener('mouseenter', function () { people.forEach(function (f) { f.setMood('happy'); }); });
-      });
     })();
   </script>
 </body>
