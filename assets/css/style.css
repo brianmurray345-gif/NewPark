@@ -338,6 +338,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .teach-card p { margin: 0 0 18px; flex: 1; }
 .teach-card .btn-small { align-self: flex-start; text-decoration: none; }
 .card-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.teach-cards.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .teach-cards.two { grid-template-columns: 1fr; } }
+.group .teach-cards { margin-top: 24px; text-align: left; }
+.teach-card-img { width: 100%; height: 260px; object-fit: contain; background: var(--soft); border-radius: 14px; margin-bottom: 16px; }
 @media (max-width: 900px) { .teach-cards { grid-template-columns: 1fr; } }
 .grade-table-wrap { overflow-x: auto; max-width: 980px; margin: 0 auto; }
 .grade-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
