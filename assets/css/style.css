@@ -357,12 +357,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outlin
 .share-row .btn-small { text-decoration: none; }
 .copied { color: var(--green); font-weight: 600; }
 
-/* ---------- Home page: starry blue background (from the original Typing Park site) ---------- */
-.home { background: #42a6ed url("../images/bg-stars.svg") center top / 1920px auto repeat; }
-.home .section-soft { background: transparent; }
-.home .section-sub { color: #fff; font-weight: 500; }
-.home .game-card-label { color: #fff; text-shadow: 0 1px 2px rgba(28, 36, 75, 0.35); }
-.home .game-card-label .play { color: #fff; background: var(--pink); padding: 2px 14px; border-radius: 999px; text-shadow: none; }
-.home .mission,
-.home .feature { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 4vw, 44px); }
-.home .footer { background: rgba(255, 255, 255, 0.94); border-top: 0; margin-top: 0; }
+/* ---------- Starry blue background (from the original Typing Park site) ---------- */
+.starry { background: #42a6ed url("../images/bg-stars.svg") center top / 1920px auto repeat; }
+.starry .section-soft { background: transparent; }
+.starry .section-sub { color: #fff; font-weight: 500; }
+.starry .game-card-label { color: #fff; text-shadow: 0 1px 2px rgba(28, 36, 75, 0.35); }
+.starry .game-card-label .play { color: #fff; background: var(--pink); padding: 2px 14px; border-radius: 999px; text-shadow: none; }
+.starry .mission,
+.starry .feature,
+.starry .howto { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 4vw, 44px); }
+.starry .footer { background: rgba(255, 255, 255, 0.94); border-top: 0; margin-top: 0; }
+
+.starry .page-head p,
+.starry .group-sub,
+.starry .player-bar p { color: #fff; font-weight: 500; }
+.starry .page-head p a { color: #fff; font-weight: 600; }
+.starry .back-link { color: var(--navy); }
