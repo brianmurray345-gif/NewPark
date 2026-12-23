@@ -34,11 +34,12 @@
     var statusEl = document.getElementById('status');
     var error = document.getElementById('error');
 
+    // New build: change the v= number on all four files, so browsers don't mix old and new ones.
     var config = {
       arguments: [],
-      dataUrl: 'Build/typing-hunt.data.unityweb',
-      frameworkUrl: 'Build/typing-hunt.framework.js.unityweb',
-      codeUrl: 'Build/typing-hunt.wasm.unityweb',
+      dataUrl: 'Build/typing-hunt.data.unityweb?v=20261223',
+      frameworkUrl: 'Build/typing-hunt.framework.js.unityweb?v=20261223',
+      codeUrl: 'Build/typing-hunt.wasm.unityweb?v=20261223',
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'Typing Park',
       productName: 'Typing Hunt',
@@ -54,7 +55,7 @@
     }
 
     var script = document.createElement('script');
-    script.src = 'Build/typing-hunt.loader.js';
+    script.src = 'Build/typing-hunt.loader.js?v=20261223';
     script.onload = function () {
       createUnityInstance(canvas, config, function (p) {
         progress.style.width = Math.round(p * 100) + '%';
