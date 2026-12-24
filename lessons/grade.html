@@ -57,6 +57,8 @@
       document.getElementById('title').textContent = grade.name;
       document.getElementById('topic').textContent = 'Target: ' + grade.target + ' \u00b7 ' + grade.minutes + ' a day';
       document.title = grade.name + ' Typing Lessons | Typing Park';
+      // Each grade's own main address, so search engines don't take the five grades for copies of each other
+      var main = document.createElement('link'); main.rel = 'canonical'; main.href = 'https://typingpark.com/lessons/grade.html?g=' + grade.id; document.head.appendChild(main);
       var list = document.getElementById('list');
       var jump = document.createElement('div'); jump.className = 'grade-jump';
       TPCourse.grades.forEach(function (g) {
